@@ -5,15 +5,15 @@ Short notes on things I figure out while building with LLMs: agents, tool callin
 Each note is one small finding: the problem, the fix and a snippet. This README is rebuilt automatically on every push.
 
 <!-- index starts -->
-**65 notes so far.**
+**77 notes so far.**
 
 ## Most recent
 
-- [Finding test receipts that also sit in train, without downloading the images](evals/finding-test-leaks-from-the-zip-index.md) · evals · 2026-11-27
-- [Not printed on the receipt means empty, never a guess](extraction/not-printed-means-empty.md) · extraction · 2026-11-26
-- [Hand-made label fixes that fail loudly when they go stale](fine-tuning/label-fixes-that-fail-loudly.md) · fine-tuning · 2026-11-26
-- [Most "model mistakes" were label mistakes](evals/check-the-image-before-blaming-the-model.md) · evals · 2026-11-25
-- [Long answers loop, and a bigger answer limit doesn't fix it](evals/loop-guard-for-cut-off-answers.md) · evals · 2026-11-25
+- ["Effective" parameters (per-layer embeddings) vs "active" parameters (MoE)](architecture/effective-vs-active-parameters.md) · architecture · 2026-12-11
+- [NoPE layers and partial RoPE for very long context](architecture/nope-and-partial-rope-for-long-context.md) · architecture · 2026-12-11
+- [LoRA rank is the width of a narrow middle between two small tables](fine-tuning/lora-rank-as-a-narrow-middle.md) · fine-tuning · 2026-12-11
+- [Merging fine-tuned models: average, task vectors and TIES](fine-tuning/merging-with-task-vectors.md) · fine-tuning · 2026-12-11
+- [QLoRA memory maths, and why you merge into a 16-bit base](fine-tuning/qlora-memory-math.md) · fine-tuning · 2026-12-11
 
 ## agents
 
@@ -25,6 +25,16 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [A reviewer agent that only opens a PR after a checklist passes](agents/reviewer-agent-validated-prs.md) · 2025
 - [One chat agent, different tools per user role](agents/role-based-tool-access.md) · 2025
 - [Letting code resolve targets after the model extracts actions](agents/structured-actions-resolved-in-code.md) · 2025
+
+## architecture
+
+- [Grouped-query attention: query heads share K and V to shrink the KV cache](architecture/gqa-shares-k-and-v.md) · 2026-12-09
+- [Linear attention keeps a fixed-size summary sheet instead of a KV cache](architecture/linear-attention-summary-sheet.md) · 2026-12-09
+- [Mixture of experts: total weights vs active weights per token](architecture/moe-active-vs-total.md) · 2026-12-09
+- [Sliding-window layers plus a few global layers for long text](architecture/sliding-window-plus-global-layers.md) · 2026-12-09
+- [RoPE's pair speeds work like the digits of a number](architecture/rope-speeds-like-digits.md) · 2026-12-10
+- ["Effective" parameters (per-layer embeddings) vs "active" parameters (MoE)](architecture/effective-vs-active-parameters.md) · 2026-12-11
+- [NoPE layers and partial RoPE for very long context](architecture/nope-and-partial-rope-for-long-context.md) · 2026-12-11
 
 ## evals
 
@@ -56,6 +66,9 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Synthetic data teaches, real data judges](fine-tuning/synthetic-data-for-training-only.md) · 2026-11-16
 - [Checking that the model only learns the answer](fine-tuning/check-the-answer-mask.md) · 2026-11-24
 - [Hand-made label fixes that fail loudly when they go stale](fine-tuning/label-fixes-that-fail-loudly.md) · 2026-11-26
+- [LoRA rank is the width of a narrow middle between two small tables](fine-tuning/lora-rank-as-a-narrow-middle.md) · 2026-12-11
+- [Merging fine-tuned models: average, task vectors and TIES](fine-tuning/merging-with-task-vectors.md) · 2026-12-11
+- [QLoRA memory maths, and why you merge into a 16-bit base](fine-tuning/qlora-memory-math.md) · 2026-12-11
 
 ## rag
 
@@ -91,6 +104,8 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Sizing a training run with tokens per parameter](training/tokens-per-parameter.md) · 2026-11-20
 - [A training run on a cloud notebook that survives a disconnect](training/resumable-training-on-a-cloud-notebook.md) · 2026-11-21
 - [A 10% share of the old data keeps the old skill](training/small-share-of-old-data-keeps-a-skill.md) · 2026-11-21
+- [Gradient clipping and weight decay, seen in a real training log](training/clipping-and-weight-decay-in-numbers.md) · 2026-12-11
+- [Most of the learning happens in the first slice of the data](training/most-learning-comes-early.md) · 2026-12-11
 
 ## vision
 
