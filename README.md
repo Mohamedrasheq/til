@@ -5,15 +5,15 @@ Short notes on things I figure out while building with LLMs: agents, tool callin
 Each note is one small finding: the problem, the fix and a snippet. This README is rebuilt automatically on every push.
 
 <!-- index starts -->
-**77 notes so far.**
+**85 notes so far.**
 
 ## Most recent
 
-- ["Effective" parameters (per-layer embeddings) vs "active" parameters (MoE)](architecture/effective-vs-active-parameters.md) · architecture · 2026-12-11
-- [NoPE layers and partial RoPE for very long context](architecture/nope-and-partial-rope-for-long-context.md) · architecture · 2026-12-11
-- [LoRA rank is the width of a narrow middle between two small tables](fine-tuning/lora-rank-as-a-narrow-middle.md) · fine-tuning · 2026-12-11
-- [Merging fine-tuned models: average, task vectors and TIES](fine-tuning/merging-with-task-vectors.md) · fine-tuning · 2026-12-11
-- [QLoRA memory maths, and why you merge into a 16-bit base](fine-tuning/qlora-memory-math.md) · fine-tuning · 2026-12-11
+- [The delta rule: write only the difference into the sheet](architecture/delta-rule-writes-the-difference.md) · architecture · 2026-12-14
+- [Linear layers get word order from fading and a short conv, without RoPE](architecture/fading-and-conv-replace-rope.md) · architecture · 2026-12-14
+- [Linear attention sheets belong to one text, not to the model](architecture/linear-attention-sheets-are-per-text.md) · architecture · 2026-12-14
+- [Training runs all tokens of a text at once, but the layers one after another](training/training-runs-tokens-in-parallel.md) · training · 2026-12-14
+- [Why Qwen3.5 mixes 18 linear and 6 full layers: memory at 262K tokens](architecture/hybrid-attention-memory-at-262k.md) · architecture · 2026-12-13
 
 ## agents
 
@@ -35,6 +35,13 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [RoPE's pair speeds work like the digits of a number](architecture/rope-speeds-like-digits.md) · 2026-12-10
 - ["Effective" parameters (per-layer embeddings) vs "active" parameters (MoE)](architecture/effective-vs-active-parameters.md) · 2026-12-11
 - [NoPE layers and partial RoPE for very long context](architecture/nope-and-partial-rope-for-long-context.md) · 2026-12-11
+- [Why Qwen3.5 mixes 18 linear and 6 full layers: memory at 262K tokens](architecture/hybrid-attention-memory-at-262k.md) · 2026-12-13
+- [mRoPE gives image tokens a row and a column, and interleaving shares the speeds](architecture/interleaved-mrope.md) · 2026-12-13
+- [Multi-token prediction: a one-layer drafter that the main model checks](architecture/mtp-drafts-the-next-next-token.md) · 2026-12-13
+- [An output gate after attention lets a head say "nothing found"](architecture/output-gate-after-attention.md) · 2026-12-13
+- [The delta rule: write only the difference into the sheet](architecture/delta-rule-writes-the-difference.md) · 2026-12-14
+- [Linear layers get word order from fading and a short conv, without RoPE](architecture/fading-and-conv-replace-rope.md) · 2026-12-14
+- [Linear attention sheets belong to one text, not to the model](architecture/linear-attention-sheets-are-per-text.md) · 2026-12-14
 
 ## evals
 
@@ -106,6 +113,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [A 10% share of the old data keeps the old skill](training/small-share-of-old-data-keeps-a-skill.md) · 2026-11-21
 - [Gradient clipping and weight decay, seen in a real training log](training/clipping-and-weight-decay-in-numbers.md) · 2026-12-11
 - [Most of the learning happens in the first slice of the data](training/most-learning-comes-early.md) · 2026-12-11
+- [Training runs all tokens of a text at once, but the layers one after another](training/training-runs-tokens-in-parallel.md) · 2026-12-14
 
 ## vision
 
