@@ -5,15 +5,15 @@ Short notes on things I figure out while building with LLMs: agents, tool callin
 Each note is one small finding: the problem, the fix and a snippet. This README is rebuilt automatically on every push.
 
 <!-- index starts -->
-**85 notes so far.**
+**91 notes so far.**
 
 ## Most recent
 
-- [The delta rule: write only the difference into the sheet](architecture/delta-rule-writes-the-difference.md) · architecture · 2026-12-14
-- [Linear layers get word order from fading and a short conv, without RoPE](architecture/fading-and-conv-replace-rope.md) · architecture · 2026-12-14
-- [Linear attention sheets belong to one text, not to the model](architecture/linear-attention-sheets-are-per-text.md) · architecture · 2026-12-14
-- [Training runs all tokens of a text at once, but the layers one after another](training/training-runs-tokens-in-parallel.md) · training · 2026-12-14
-- [Why Qwen3.5 mixes 18 linear and 6 full layers: memory at 262K tokens](architecture/hybrid-attention-memory-at-262k.md) · architecture · 2026-12-13
+- [Memory-saving attention features cost quality when the text is short](architecture/memory-features-at-short-context.md) · architecture · 2026-12-18
+- [Two full-attention layers win back most of what linear attention loses](architecture/two-full-layers-rescue-linear-attention.md) · architecture · 2026-12-18
+- [How big a benchmark change has to be before it means anything](evals/benchmark-noise-from-test-size.md) · evals · 2026-12-18
+- [Track the gap over training to tell a head start from a lasting gain](training/head-start-or-lasting-gain.md) · training · 2026-12-18
+- [Run the baseline twice to learn which differences are real](evals/seed-rerun-sets-the-noise-floor.md) · evals · 2026-12-17
 
 ## agents
 
@@ -42,6 +42,8 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [The delta rule: write only the difference into the sheet](architecture/delta-rule-writes-the-difference.md) · 2026-12-14
 - [Linear layers get word order from fading and a short conv, without RoPE](architecture/fading-and-conv-replace-rope.md) · 2026-12-14
 - [Linear attention sheets belong to one text, not to the model](architecture/linear-attention-sheets-are-per-text.md) · 2026-12-14
+- [Memory-saving attention features cost quality when the text is short](architecture/memory-features-at-short-context.md) · 2026-12-18
+- [Two full-attention layers win back most of what linear attention loses](architecture/two-full-layers-rescue-linear-attention.md) · 2026-12-18
 
 ## evals
 
@@ -57,6 +59,8 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Most "model mistakes" were label mistakes](evals/check-the-image-before-blaming-the-model.md) · 2026-11-25
 - [Long answers loop, and a bigger answer limit doesn't fix it](evals/loop-guard-for-cut-off-answers.md) · 2026-11-25
 - [Finding test receipts that also sit in train, without downloading the images](evals/finding-test-leaks-from-the-zip-index.md) · 2026-11-27
+- [Run the baseline twice to learn which differences are real](evals/seed-rerun-sets-the-noise-floor.md) · 2026-12-17
+- [How big a benchmark change has to be before it means anything](evals/benchmark-noise-from-test-size.md) · 2026-12-18
 
 ## extraction
 
@@ -114,6 +118,8 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Gradient clipping and weight decay, seen in a real training log](training/clipping-and-weight-decay-in-numbers.md) · 2026-12-11
 - [Most of the learning happens in the first slice of the data](training/most-learning-comes-early.md) · 2026-12-11
 - [Training runs all tokens of a text at once, but the layers one after another](training/training-runs-tokens-in-parallel.md) · 2026-12-14
+- [Test features alone, all together, and all-minus-one](training/test-singles-all-and-all-minus-one.md) · 2026-12-17
+- [Track the gap over training to tell a head start from a lasting gain](training/head-start-or-lasting-gain.md) · 2026-12-18
 
 ## vision
 
