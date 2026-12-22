@@ -5,15 +5,15 @@ Short notes on things I figure out while building with LLMs: agents, tool callin
 Each note is one small finding: the problem, the fix and a snippet. This README is rebuilt automatically on every push.
 
 <!-- index starts -->
-**91 notes so far.**
+**97 notes so far.**
 
 ## Most recent
 
-- [Memory-saving attention features cost quality when the text is short](architecture/memory-features-at-short-context.md) · architecture · 2026-12-18
-- [Two full-attention layers win back most of what linear attention loses](architecture/two-full-layers-rescue-linear-attention.md) · architecture · 2026-12-18
-- [How big a benchmark change has to be before it means anything](evals/benchmark-noise-from-test-size.md) · evals · 2026-12-18
-- [Track the gap over training to tell a head start from a lasting gain](training/head-start-or-lasting-gain.md) · training · 2026-12-18
-- [Run the baseline twice to learn which differences are real](evals/seed-rerun-sets-the-noise-floor.md) · evals · 2026-12-17
+- [Checking my ONNX conversion by rebuilding the public base files first](self-hosting/check-an-onnx-converter-on-the-base-model.md) · self-hosting · 2026-12-22
+- [Picking a threshold on validation data, even when the test set prefers another](evals/pick-the-threshold-on-val-even-when-test-likes-another.md) · evals · 2026-12-21
+- [The fine-tuned model answered, then kept writing "user ..."](fine-tuning/generation-config-stop-token.md) · fine-tuning · 2026-12-21
+- [The router said "other" for weather and jokes because training never showed those as routes](fine-tuning/missing-data-looked-like-other.md) · fine-tuning · 2026-12-20
+- [My fine-tune scored exactly like the base model: the save folder also held the base weights](fine-tuning/save-folder-held-the-base-weights.md) · fine-tuning · 2026-12-20
 
 ## agents
 
@@ -61,6 +61,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Finding test receipts that also sit in train, without downloading the images](evals/finding-test-leaks-from-the-zip-index.md) · 2026-11-27
 - [Run the baseline twice to learn which differences are real](evals/seed-rerun-sets-the-noise-floor.md) · 2026-12-17
 - [How big a benchmark change has to be before it means anything](evals/benchmark-noise-from-test-size.md) · 2026-12-18
+- [Picking a threshold on validation data, even when the test set prefers another](evals/pick-the-threshold-on-val-even-when-test-likes-another.md) · 2026-12-21
 
 ## extraction
 
@@ -80,6 +81,9 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [LoRA rank is the width of a narrow middle between two small tables](fine-tuning/lora-rank-as-a-narrow-middle.md) · 2026-12-11
 - [Merging fine-tuned models: average, task vectors and TIES](fine-tuning/merging-with-task-vectors.md) · 2026-12-11
 - [QLoRA memory maths, and why you merge into a 16-bit base](fine-tuning/qlora-memory-math.md) · 2026-12-11
+- [The router said "other" for weather and jokes because training never showed those as routes](fine-tuning/missing-data-looked-like-other.md) · 2026-12-20
+- [My fine-tune scored exactly like the base model: the save folder also held the base weights](fine-tuning/save-folder-held-the-base-weights.md) · 2026-12-20
+- [The fine-tuned model answered, then kept writing "user ..."](fine-tuning/generation-config-stop-token.md) · 2026-12-21
 
 ## rag
 
@@ -96,6 +100,8 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Scale-to-zero serverless GPU: living with cold starts](self-hosting/scale-to-zero-serverless-gpu.md) · 2025
 - [Getting reliable JSON out of a self-hosted model on vLLM](self-hosting/structured-json-from-vllm.md) · 2025
 - [A one-off training run on Hugging Face Jobs with a hard stop](self-hosting/one-off-training-on-hugging-face-jobs.md) · 2026-11-24
+- [Limiting a router's answer to the listed names with vLLM `choice`](self-hosting/force-route-names-with-vllm-choice.md) · 2026-12-20
+- [Checking my ONNX conversion by rebuilding the public base files first](self-hosting/check-an-onnx-converter-on-the-base-model.md) · 2026-12-22
 
 ## training
 
