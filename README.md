@@ -5,15 +5,15 @@ Short notes on things I figure out while building with LLMs: agents, tool callin
 Each note is one small finding: the problem, the fix and a snippet. This README is rebuilt automatically on every push.
 
 <!-- index starts -->
-**97 notes so far.**
+**100 notes so far.**
 
 ## Most recent
 
+- [A slow MoE layer was slow from routing, not from the expert math](architecture/moe-routing-overhead-not-expert-math.md) · architecture · 2026-12-24
+- [MoE beats dense at the same work per token, but not at the same GPU time](architecture/moe-wins-per-token-loses-per-gpu-hour.md) · architecture · 2026-12-23
+- [Loss-free expert balancing: bias on the scores, and a step sized to the run](training/loss-free-bias-placement-and-step.md) · training · 2026-12-23
 - [Checking my ONNX conversion by rebuilding the public base files first](self-hosting/check-an-onnx-converter-on-the-base-model.md) · self-hosting · 2026-12-22
 - [Picking a threshold on validation data, even when the test set prefers another](evals/pick-the-threshold-on-val-even-when-test-likes-another.md) · evals · 2026-12-21
-- [The fine-tuned model answered, then kept writing "user ..."](fine-tuning/generation-config-stop-token.md) · fine-tuning · 2026-12-21
-- [The router said "other" for weather and jokes because training never showed those as routes](fine-tuning/missing-data-looked-like-other.md) · fine-tuning · 2026-12-20
-- [My fine-tune scored exactly like the base model: the save folder also held the base weights](fine-tuning/save-folder-held-the-base-weights.md) · fine-tuning · 2026-12-20
 
 ## agents
 
@@ -44,6 +44,8 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Linear attention sheets belong to one text, not to the model](architecture/linear-attention-sheets-are-per-text.md) · 2026-12-14
 - [Memory-saving attention features cost quality when the text is short](architecture/memory-features-at-short-context.md) · 2026-12-18
 - [Two full-attention layers win back most of what linear attention loses](architecture/two-full-layers-rescue-linear-attention.md) · 2026-12-18
+- [MoE beats dense at the same work per token, but not at the same GPU time](architecture/moe-wins-per-token-loses-per-gpu-hour.md) · 2026-12-23
+- [A slow MoE layer was slow from routing, not from the expert math](architecture/moe-routing-overhead-not-expert-math.md) · 2026-12-24
 
 ## evals
 
@@ -126,6 +128,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Training runs all tokens of a text at once, but the layers one after another](training/training-runs-tokens-in-parallel.md) · 2026-12-14
 - [Test features alone, all together, and all-minus-one](training/test-singles-all-and-all-minus-one.md) · 2026-12-17
 - [Track the gap over training to tell a head start from a lasting gain](training/head-start-or-lasting-gain.md) · 2026-12-18
+- [Loss-free expert balancing: bias on the scores, and a step sized to the run](training/loss-free-bias-placement-and-step.md) · 2026-12-23
 
 ## vision
 
