@@ -5,15 +5,15 @@ Short notes on things I figure out while building with LLMs: agents, tool callin
 Each note is one small finding: the problem, the fix and a snippet. This README is rebuilt automatically on every push.
 
 <!-- index starts -->
-**100 notes so far.**
+**104 notes so far.**
 
 ## Most recent
 
+- [Two training runs on the same data gave per-tool scores up to 40 points apart](evals/same-data-two-runs-different-per-tool-scores.md) · evals · 2027-01-01
+- [Converting a fine-tuned Gemma 3 to GGUF failed until I copied back tokenizer.model](self-hosting/gguf-of-a-gemma-fine-tune-needs-tokenizer-model.md) · self-hosting · 2027-01-01
+- [A failed `!` command does not stop a Colab notebook](training/a-failed-bang-command-does-not-stop-colab.md) · training · 2027-01-01
+- [Running the output layer only on the answer tokens](fine-tuning/output-layer-only-on-answer-tokens.md) · fine-tuning · 2026-12-30
 - [A slow MoE layer was slow from routing, not from the expert math](architecture/moe-routing-overhead-not-expert-math.md) · architecture · 2026-12-24
-- [MoE beats dense at the same work per token, but not at the same GPU time](architecture/moe-wins-per-token-loses-per-gpu-hour.md) · architecture · 2026-12-23
-- [Loss-free expert balancing: bias on the scores, and a step sized to the run](training/loss-free-bias-placement-and-step.md) · training · 2026-12-23
-- [Checking my ONNX conversion by rebuilding the public base files first](self-hosting/check-an-onnx-converter-on-the-base-model.md) · self-hosting · 2026-12-22
-- [Picking a threshold on validation data, even when the test set prefers another](evals/pick-the-threshold-on-val-even-when-test-likes-another.md) · evals · 2026-12-21
 
 ## agents
 
@@ -64,6 +64,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Run the baseline twice to learn which differences are real](evals/seed-rerun-sets-the-noise-floor.md) · 2026-12-17
 - [How big a benchmark change has to be before it means anything](evals/benchmark-noise-from-test-size.md) · 2026-12-18
 - [Picking a threshold on validation data, even when the test set prefers another](evals/pick-the-threshold-on-val-even-when-test-likes-another.md) · 2026-12-21
+- [Two training runs on the same data gave per-tool scores up to 40 points apart](evals/same-data-two-runs-different-per-tool-scores.md) · 2027-01-01
 
 ## extraction
 
@@ -86,6 +87,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [The router said "other" for weather and jokes because training never showed those as routes](fine-tuning/missing-data-looked-like-other.md) · 2026-12-20
 - [My fine-tune scored exactly like the base model: the save folder also held the base weights](fine-tuning/save-folder-held-the-base-weights.md) · 2026-12-20
 - [The fine-tuned model answered, then kept writing "user ..."](fine-tuning/generation-config-stop-token.md) · 2026-12-21
+- [Running the output layer only on the answer tokens](fine-tuning/output-layer-only-on-answer-tokens.md) · 2026-12-30
 
 ## rag
 
@@ -104,6 +106,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [A one-off training run on Hugging Face Jobs with a hard stop](self-hosting/one-off-training-on-hugging-face-jobs.md) · 2026-11-24
 - [Limiting a router's answer to the listed names with vLLM `choice`](self-hosting/force-route-names-with-vllm-choice.md) · 2026-12-20
 - [Checking my ONNX conversion by rebuilding the public base files first](self-hosting/check-an-onnx-converter-on-the-base-model.md) · 2026-12-22
+- [Converting a fine-tuned Gemma 3 to GGUF failed until I copied back tokenizer.model](self-hosting/gguf-of-a-gemma-fine-tune-needs-tokenizer-model.md) · 2027-01-01
 
 ## training
 
@@ -129,6 +132,7 @@ Each note is one small finding: the problem, the fix and a snippet. This README 
 - [Test features alone, all together, and all-minus-one](training/test-singles-all-and-all-minus-one.md) · 2026-12-17
 - [Track the gap over training to tell a head start from a lasting gain](training/head-start-or-lasting-gain.md) · 2026-12-18
 - [Loss-free expert balancing: bias on the scores, and a step sized to the run](training/loss-free-bias-placement-and-step.md) · 2026-12-23
+- [A failed `!` command does not stop a Colab notebook](training/a-failed-bang-command-does-not-stop-colab.md) · 2027-01-01
 
 ## vision
 
